@@ -1,0 +1,138 @@
+/* ------------------------------------------------------------------ сырмақ */
+.syrmaq-zone {
+  position: relative;
+  z-index: var(--z-transition);
+  height: 200vh;
+  margin-top: -100vh;
+  pointer-events: none;
+}
+.syrmaq-zone__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+.syrmaq-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.syrmaq-seam {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-dasharray: 9 7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.syrmaq-zone__label {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  display: flex;
+  gap: 0.9rem;
+  align-items: baseline;
+  color: var(--label, var(--cream));
+  opacity: 0;
+}
+.syrmaq-zone__label .tag { opacity: 0.8; }
+.syrmaq-zone__label b { font-family: var(--f-display); font-weight: 700; font-size: var(--t-lg); letter-spacing: -0.02em; }
+.syrmaq-zone__label i { font-family: var(--f-accent); font-size: var(--t-xl); line-height: 1; }
+
+.syrmaq-overlay { position: fixed; inset: 0; z-index: var(--z-loader); pointer-events: none; }
+.syrmaq-overlay svg { width: 100%; height: 100%; }
+
+/* ------------------------------------------------------------------ кесте */
+.keste { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; z-index: var(--z-seam); }
+.keste-needle { transition: opacity 0.3s ease; }
+
+/* ------------------------------------------------------------------ cursor: needle + thread */
+.cursor { position: fixed; inset: 0; z-index: var(--z-cursor); pointer-events: none; }
+.cursor svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cursor__thread { fill: none; stroke: var(--terracotta); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 5 4; }
+.cursor__dot { fill: var(--dark); }
+.cursor__ring { fill: none; stroke: var(--dark); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0; transition: opacity 0.25s ease; }
+.cursor.is-hover .cursor__ring { opacity: 1; }
+.cursor.on-dark .cursor__dot { fill: var(--cream); }
+.cursor.on-dark .cursor__ring { stroke: var(--cream); }
+.cursor.on-dark .cursor__thread { stroke: var(--gold); }
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role='button'], html.has-cursor label { cursor: none; }
+}
+
+/* ------------------------------------------------------------------ grain */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  background-image: var(--grain-tex);
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  animation: grain 0.9s steps(5) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ------------------------------------------------------------------ buttons */
+.btn {
+  --btn-bg: var(--dark);
+  --btn-fg: var(--cream);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.15rem 1.9rem 1.15rem 1.6rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: var(--t-sm);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: transform 0.25s var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn__label { position: relative; display: inline-block; will-change: transform; }
+.btn__mark { width: 1.3rem; height: 1.3rem; flex: none; transition: transform 0.7s var(--ease-out); }
+.btn:hover .btn__mark { transform: rotate(90deg); }
+/* a stitched inner edge, as if the button were sewn onto the page */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  border: 1.5px dashed currentColor;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.btn--light { --btn-bg: var(--cream); --btn-fg: var(--dark); }
+.btn--terra { --btn-bg: var(--terracotta); --btn-fg: var(--cream); }
+.btn--ghost { --btn-bg: transparent; --btn-fg: currentColor; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn--ghost::after { display: none; }
+
+/* stitched link underline */
+.stitch-link {
+  text-decoration: none;
+  background-image: linear-gradient(90deg, currentColor 0 60%, transparent 60% 100%);
+  background-size: 8px 1.5px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  padding-bottom: 3px;
+  transition: background-size 0.4s var(--ease-out);
+}
+.stitch-link:hover { background-size: 5px 1.5px; }
+
+/* clip reveal for blocks */
+[data-reveal] { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  .syrmaq-zone { display: none; }
+  .btn, .btn__mark { transition: none; }
+}

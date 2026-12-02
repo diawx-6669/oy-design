@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="kk">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Песочница · кесте-стежок</title></head>
+<body class="kb">
+  <section class="kb-sec felt" id="sec">
+    <h1 class="display">Кесте</h1>
+    <p class="kb-p">Шов прошивается по мере скролла. Игла держится на линии чтения, обходит заголовки, проходит по краям карточек и в конце зашивает ою вокруг кнопки.</p>
+    <div class="kb-cards"><div class="kb-card"></div><div class="kb-card"></div><div class="kb-card"></div></div>
+    <h2 class="display kb-h2">Үш стежок</h2>
+    <a class="btn btn--terra kb-btn" href="#" id="btn"><span class="btn__label">Тігу</span></a>
+  </section>
+  <script type="module">
+    import '../src/styles/base.css';
+    import '../src/styles/signature.css';
+    import { startSmoothScroll, gsap } from '../src/lib/motion.js';
+    import { createSeam } from '../src/lib/keste.js';
+    import { feltTexture, rosetteAround } from '../src/lib/shapes.js';
+    document.documentElement.style.setProperty('--felt-tex', feltTexture());
+    startSmoothScroll();
+    const sec = document.getElementById('sec');
+    const seam = createSeam(sec, { color: '#B4532A' });
+    const rel = (el) => { const a = el.getBoundingClientRect(), b = sec.getBoundingClientRect(); return { l: a.left - b.left, t: a.top - b.top, r: a.right - b.left, b: a.bottom - b.top, w: a.width, h: a.height }; };
+    const layout = () => {
+      const h1 = rel(sec.querySelector('h1')), h2 = rel(sec.querySelector('.kb-h2')), b = rel(document.getElementById('btn'));
+      const pts = [[sec.offsetWidth * 0.8, 0], [h1.r + 50, h1.t + h1.h / 2], [h1.r + 20, h1.b + 40]];
+      sec.querySelectorAll('.kb-card').forEach((c) => { const r = rel(c); pts.push([r.l + 14, r.t + 14], [r.r - 14, r.t + 14], [r.r + 10, r.t + r.h * 0.6]); });
+      pts.push([h2.r + 60, h2.t + h2.h / 2]);
+      const cx = b.l + b.w / 2, cy = b.t + b.h / 2, loop = rosetteAround(cx, cy, b.w / 2 + 34, b.h / 2 + 30, 10);
+      const s = Math.floor(loop.length * 0.75);
+      pts.push([cx + 40, cy - b.h - 60], ...loop.slice(s), ...loop.slice(0, s), loop[s]);
+      seam.setPoints(pts, sec.offsetWidth, sec.offsetHeight);
+    };
+    layout(); addEventListener('resize', layout);
+    gsap.ticker.add(() => seam.setProgress(seam.progressForY(innerHeight * 0.64 - sec.getBoundingClientRect().top)));
+  </script>
+  <style>
+    .kb-sec { background: var(--cream); padding: 16vh var(--gutter) 30vh; min-height: 240vh; }
+    .kb-sec h1 { font-size: var(--t-mega); color: var(--indigo); }
+    .kb-p { max-width: 44ch; margin-top: 2rem; font-size: var(--t-lg); }
+    .kb-cards { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 3rem; margin: 30vh 0; }
+    .kb-card { aspect-ratio: 4/5; border-radius: 12px; background: var(--indigo); }
+    .kb-card:nth-child(2) { background: var(--gold); margin-top: 8vh; }
+    .kb-card:nth-child(3) { background: var(--terracotta); }
+    .kb-h2 { font-size: var(--t-2xl); }
+    .kb-btn { margin: 20vh 0 0 30vw; }
+  </style>
+</body>
+</html>

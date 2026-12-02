@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>bake</title><body>
+<script type="module">
+import { motifD } from '../src/oyu.js';
+import { traceSilhouette } from '../src/lib/trace.js';
+import { smoothPath } from '../src/lib/shapes.js';
+const paths = [];
+const circ = (r) => `M${r} 0A${r} ${r} 0 1 0 ${-r} 0A${r} ${r} 0 1 0 ${r} 0Z`;
+paths.push({ d: circ(196) });
+for (let k = 0; k < 4; k++) {
+  const rot = (k * Math.PI) / 2;
+  paths.push({ d: motifD('horn', { stem: 0.44, spread: 0.34, turns: 1.18 }, { sx: 300, sy: 300, ty: -150, rot }) });
+  paths.push({ d: motifD('amulet', { tongue: 0.4 }, { sx: 175, sy: 200, ty: -112, rot: rot + Math.PI / 4 }) });
+}
+const outer = traceSilhouette(paths, { res: 1000, blur: 3, threshold: 0.5, simplify: 0.9 })[0];
+const insetLoops = traceSilhouette(paths, { res: 1000, blur: 7, threshold: 0.8, simplify: 0.8 });
+const outsetLoops = traceSilhouette(paths, { res: 1000, blur: 8, threshold: 0.16, simplify: 0.8 });
+const s = 0.2;
+const out = {
+  outline: smoothPath(outer.map(([x, y]) => [x * s, y * s]), true, 10),
+  inset: smoothPath(insetLoops[0].map(([x, y]) => [x * s, y * s]), true, 10),
+  outset: smoothPath(outsetLoops[0].map(([x, y]) => [x * s, y * s]), true, 10),
+  core: Math.min(...outer.map(([x, y]) => Math.hypot(x, y))) * s,
+};
+window.__baked = out;
+document.body.innerHTML = `<svg viewBox="-110 -110 220 220" width="800" height="800" style="background:#F1E9DC"><path d="${out.outline}" fill="#1F2A44"/><path d="${out.inset}" fill="none" stroke="#C99A3B" stroke-dasharray="3 2" stroke-width="0.8"/><circle r="${out.core}" fill="none" stroke="red" stroke-width=".3"/></svg>`;
+</script>

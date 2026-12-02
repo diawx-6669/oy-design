@@ -1,0 +1,119 @@
+@import '@fontsource-variable/unbounded';
+@import '@fontsource-variable/inter';
+@import '@fontsource/cormorant/500-italic.css';
+@import '@fontsource/cormorant/600-italic.css';
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+  --terracotta: #b4532a;
+  --indigo: #1f2a44;
+  --cream: #f1e9dc;
+  --gold: #c99a3b;
+  --dark: #141414;
+  --madder: #8e3a1e;
+  --sky: #5d6f96;
+
+  --bg: var(--cream);
+  --fg: var(--dark);
+  --thread: var(--terracotta);
+
+  --f-display: 'Unbounded Variable', 'Unbounded', 'Inter Variable', system-ui, sans-serif;
+  --f-accent: 'Cormorant', 'Times New Roman', serif;
+  --f-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* type scale: 1.333 (perfect fourth) for text, fluid display */
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.375rem;
+  --t-xl: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --t-2xl: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);
+  --t-mega: clamp(5rem, 1rem + 15vw, 15vw);
+
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --z-seam: 3;
+  --z-transition: 20;
+  --z-nav: 40;
+  --z-cursor: 90;
+  --z-grain: 80;
+  --z-loader: 100;
+}
+
+/* ------------------------------------------------------------------ reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'ss01', 'cv11';
+  overflow-x: clip;
+}
+img, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, figure { margin: 0; }
+:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+::selection { background: var(--gold); color: var(--dark); }
+
+/* ------------------------------------------------------------------ type */
+.display {
+  font-family: var(--f-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+}
+.accent {
+  font-family: var(--f-accent);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.tag {
+  font-family: var(--f-body);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+/* split lines get a mask so letters rise from under it */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-ready .char { display: inline-block; will-change: transform; }
+.split-ready .word { white-space: nowrap; }
+
+/* ------------------------------------------------------------------ felt texture */
+.felt { position: relative; isolation: isolate; }
+.felt::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--felt-tex);
+  background-size: 320px 320px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.felt.on-dark::before { mix-blend-mode: screen; opacity: 0.22; }
+
+/* ------------------------------------------------------------------ dev page */
+.dev { --bg: #e7dfd1; }
+.dev-wrap { padding: var(--gutter); max-width: 1500px; margin: 0 auto; }
+.dev-head h1 { font-family: var(--f-display); font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.03em; }
+.dev-head p { max-width: 60ch; margin: 0.5rem 0 2rem; }
+.dev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.dev-card svg { width: 100%; height: auto; border-radius: 4px; }
+.dev-card figcaption { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.1rem; font-size: var(--t-sm); }
+.dev-card figcaption b { font-family: var(--f-display); font-weight: 700; }

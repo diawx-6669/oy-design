@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ОЮ: сенің ою-өрнегің</title>
+<meta name="description" content="Жеті сұраққа жауап бер, ал біз сенің жеке ою-өрнегіңді саламыз. Әлемде біреу ғана." />
+<meta name="theme-color" content="#F1E9DC" />
+<meta property="og:title" content="ОЮ: сенің ою-өрнегің" />
+<meta property="og:description" content="Жеті сұрақ. Бір ою. Әлемде біреу ғана." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B4532A'/%3E%3Cpath d='M16 27V15c0-5-7-8-9.5-3.5S10 18 11.5 14M16 15c0-5 7-8 9.5-3.5S22 18 20.5 14' stroke='%23F1E9DC' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Мазмұнға өту</a>
+
+  <!-- preloader -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__stitch" id="loaderStitch"></div>
+    <p class="loader__count"><span id="loaderNum">0</span></p>
+    <p class="loader__word tag" data-i18n="loader">Ою тігіліп жатыр</p>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="./" aria-label="ОЮ">
+      <svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="#rosette" /></svg>
+      <span>ОЮ</span>
+    </a>
+    <nav class="nav__links" aria-label="Негізгі">
+      <a class="stitch-link" href="#how" data-i18n="nav.how">Қалай жұмыс істейді</a>
+      <a class="stitch-link" href="#gallery" data-i18n="nav.gallery">Галерея</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Тіл / Язык / Language">
+      <button type="button" data-lang="kz" aria-pressed="true">KZ</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn--small" href="create.html" data-transition data-magnetic><span class="btn__label" data-i18n="cta">Оюымды жасау</span></a>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><path id="rosette" /></defs>
+  </svg>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section class="hero felt" id="hero" data-theme="light" data-seam-color="#B4532A">
+      <div class="hero__copy">
+        <h1 class="hero__title display" data-split>ОЮ</h1>
+        <p class="hero__line" data-i18n-html="hero.line">Сенің ою-өрнегің. <em class="accent">Әлемде біреу ғана.</em></p>
+        <p class="hero__sub" data-i18n="hero.sub">Жеті сұраққа жауап бер. Біз жауаптарыңды ежелгі ою тіліне аударамыз.</p>
+        <a class="btn btn--terra hero__cta" href="create.html" data-transition data-magnetic data-seam="loop">
+          <svg class="btn__mark" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#rosette" fill="currentColor" /></svg>
+          <span class="btn__label" data-i18n="cta">Оюымды жасау</span>
+        </a>
+      </div>
+      <div class="hero__oyu" id="heroOyu" role="img" data-i18n-alt="hero.alt" aria-label="Аружанның оюы"></div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee"></div>
+      </div>
+    </section>
+
+    <div class="syrmaq-zone" data-from="#F1E9DC" data-to="#1F2A44" data-thread="#B4532A" data-thread-in="#C99A3B">
+      <div class="syrmaq-zone__label" style="--patch:#C99A3B;--label:#141414"><b>Ирек</b><i class="accent" data-zone-meaning="wave">өмір жолы</i></div>
+    </div>
+
+    <!-- 2. MANIFESTO -->
+    <section class="manifesto felt on-dark" id="manifesto" data-theme="dark" data-seam-color="#C99A3B">
+      <p class="manifesto__text" data-words data-i18n="manifesto">Әжелеріміз киізге сөз жазбаған. Олар ою қиған. Әр иірім бір тілек: мол болсын, жолың болсын, шаңырағың биік болсын. Сенің оюың да сөйлейді.</p>
+    </section>
+
+    <div class="syrmaq-zone" data-from="#1F2A44" data-to="#B4532A" data-thread="#C99A3B" data-thread-in="#F1E9DC">
+      <div class="syrmaq-zone__label" style="--patch:#F1E9DC;--label:#141414"><b>Қошқар мүйіз</b><i class="accent" data-zone-meaning="horn">молшылық</i></div>
+    </div>
+
+    <!-- 3. HOW IT WORKS (pinned, 4 steps) -->
+    <section class="how" id="how" data-theme="dark">
+      <div class="how__stage" id="howStage">
+        <div class="how__bg" id="howBg"></div>
+        <h2 class="how__title tag" data-i18n="how.title">Қалай жұмыс істейді</h2>
+        <div class="how__steps">
+          <article class="step" data-step="0" style="--step-bg:#B4532A;--step-fg:#F1E9DC">
+            <span class="tag step__num">№ 01 / 04</span>
+            <h3 class="step__title display" data-split data-i18n="how.1.t">Сұрақ</h3>
+            <p class="step__p" data-i18n="how.1.p">Жеті сұрақ. Дұрыс жауап жоқ, тек сенікі бар.</p>
+          </article>
+          <article class="step" data-step="1" style="--step-bg:#F1E9DC;--step-fg:#141414">
+            <span class="tag step__num">№ 02 / 04</span>
+            <h3 class="step__title display" data-split data-i18n="how.2.t">Ою</h3>
+            <p class="step__p" data-i18n="how.2.p">Әр жауап бір элементке айналады. Әр элементтің өз мағынасы бар.</p>
+          </article>
+          <article class="step" data-step="2" style="--step-bg:#C99A3B;--step-fg:#141414">
+            <span class="tag step__num">№ 03 / 04</span>
+            <h3 class="step__title display" data-split data-i18n="how.3.t">Жұп</h3>
+            <p class="step__p" data-i18n="how.3.p">Досыңның оюымен біріктір. Екі өрнек бір кестеге тігіледі.</p>
+          </article>
+          <article class="step" data-step="3" style="--step-bg:#1F2A44;--step-fg:#F1E9DC">
+            <span class="tag step__num">№ 04 / 04</span>
+            <h3 class="step__title display" data-split data-i18n="how.4.t">Кию</h3>
+            <p class="step__p" data-i18n="how.4.p">Оюыңды кроссовкаға бас. Ол сенімен бірге жүреді.</p>
+          </article>
+        </div>
+        <div class="how__visuals">
+          <div class="vis vis--cards" data-vis="0" aria-hidden="true">
+            <div class="qcard" style="--c:#F1E9DC;--t:#141414"><span class="tag">01</span><p data-i18n="q.card.1">Сені алға не жетелейді?</p></div>
+            <div class="qcard" style="--c:#C99A3B;--t:#141414"><span class="tag">03</span><p data-i18n="q.card.2">Қай мезгіл сенікі?</p></div>
+            <div class="qcard" style="--c:#1F2A44;--t:#F1E9DC"><span class="tag">05</span><p data-i18n="q.card.3">Жүрегіңде не бар?</p></div>
+            <div class="qcard" style="--c:#141414;--t:#F1E9DC"><span class="tag">06</span><p data-i18n="q.card.4">Сенің ырғағың қандай?</p></div>
+          </div>
+          <div class="vis vis--explode" data-vis="1" aria-hidden="true"><div class="explode" id="explode"></div></div>
+          <div class="vis vis--pair" data-vis="2" aria-hidden="true"><div class="pair" id="pair"></div></div>
+          <div class="vis vis--wear" data-vis="3" aria-hidden="true"><div class="wear" id="wear"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="syrmaq-zone" data-from="#1F2A44" data-to="#141414" data-thread="#C99A3B" data-thread-in="#C99A3B">
+      <div class="syrmaq-zone__label" style="--patch:#C99A3B;--label:#141414"><b>Шеңбер</b><i class="accent" data-zone-meaning="circle">жарық өмір жолы</i></div>
+    </div>
+
+    <!-- 4. 3D MEDALLION -->
+    <section class="medal on-dark" id="medal" data-theme="dark">
+      <div class="medal__stage">
+        <div class="medal__copy">
+          <h2 class="medal__title display" data-split-html data-i18n-html="medal.title">Металда да <em class="accent">сенікі.</em></h2>
+          <p class="medal__p" data-i18n="medal.p">Сол сызықтар, сол мағына. Жауаптарыңнан құйылған медальон.</p>
+        </div>
+        <div class="medal__canvas" id="medalCanvas" role="img" data-i18n-alt="medal.alt" aria-label="Медальон"></div>
+      </div>
+    </section>
+
+    <div class="syrmaq-zone" data-from="#141414" data-to="#F1E9DC" data-thread="#C99A3B" data-thread-in="#B4532A">
+      <div class="syrmaq-zone__label" style="--patch:#B4532A;--label:#F1E9DC"><b>Бітпес</b><i class="accent" data-zone-meaning="endless">уақыттың толассыздығы</i></div>
+    </div>
+
+    <!-- 5. GALLERY -->
+    <section class="gallery felt" id="gallery" data-theme="light">
+      <div class="gallery__pin">
+        <header class="gallery__head">
+          <h2 class="gallery__title display" data-split-html data-i18n-html="gallery.title">Он екі адам. <em class="accent">Он екі ою.</em></h2>
+          <p data-i18n="gallery.p">Ешбірі қайталанбайды. Атың да өрнекке әсер етеді.</p>
+        </header>
+        <div class="gallery__viewport">
+          <ol class="gallery__track" id="galleryTrack"></ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="syrmaq-zone" data-from="#F1E9DC" data-to="#B4532A" data-thread="#1F2A44" data-thread-in="#F1E9DC">
+      <div class="syrmaq-zone__label" style="--patch:#1F2A44;--label:#F1E9DC"><b>Тұмарша</b><i class="accent" data-zone-meaning="amulet">тұмар, қорған</i></div>
+    </div>
+
+    <!-- 6. FINAL -->
+    <section class="final felt on-dark" id="final" data-theme="dark" data-seam-color="#F1E9DC">
+      <h2 class="final__title display" data-split data-i18n="final.title">Сенің кезегің.</h2>
+      <p class="final__p" data-i18n="final.p">Жеті сұрақ, екі минут. Сосын бұл ою тек сенікі.</p>
+      <div class="final__cta-wrap">
+        <a class="btn btn--light final__cta" id="finalCta" href="create.html" data-transition data-magnetic>
+          <svg class="btn__mark" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#rosette" fill="currentColor" /></svg>
+          <span class="btn__label" data-i18n="cta">Оюымды жасау</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" data-theme="dark">
+    <p class="foot__brand display">ОЮ</p>
+    <p class="foot__note" data-i18n="foot.note">Демо-нұсқа, мектеп жобасы</p>
+    <div class="lang" role="group" aria-label="Тіл / Язык / Language">
+      <button type="button" data-lang="kz" aria-pressed="true">KZ</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <p class="foot__copy tag">© 2026 oyu.kz</p>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

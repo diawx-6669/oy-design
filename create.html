@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ОЮ: оюыңды жаса</title>
+<meta name="description" content="Жеті сұрақ. Сенің жеке ою-өрнегің." />
+<meta name="theme-color" content="#B4532A" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B4532A'/%3E%3Cpath d='M16 27V15c0-5-7-8-9.5-3.5S10 18 11.5 14M16 15c0-5 7-8 9.5-3.5S22 18 20.5 14' stroke='%23F1E9DC' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body data-page="create">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="rosette" /></defs></svg>
+  <div class="app">
+    <section class="panel" id="panel" aria-live="polite">
+      <div class="panel__bg" id="panelBg"></div>
+      <header class="panel__head">
+        <a class="nav__logo" href="./" aria-label="ОЮ" data-transition-home>
+          <svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="#rosette" /></svg><span>ОЮ</span>
+        </a>
+        <div class="lang" role="group" aria-label="Тіл / Язык / Language">
+          <button type="button" data-lang="kz" aria-pressed="true">KZ</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </header>
+      <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"></div>
+      <div class="panel__body" id="body"></div>
+    </section>
+    <aside class="preview" id="preview">
+      <div class="preview__felt felt" id="previewFelt">
+        <div class="preview__oyu" id="previewOyu" role="img" aria-label="Ою"></div>
+        <p class="preview__empty" id="previewEmpty"></p>
+        <p class="preview__name display" id="previewName"></p>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="shoe-dialog" id="shoeDialog" aria-labelledby="shoeTitle">
+    <div class="shoe-dialog__inner">
+      <h2 class="shoe-dialog__title display" id="shoeTitle"></h2>
+      <div class="shoe-dialog__art" id="shoeArt"></div>
+      <p class="shoe-dialog__note" id="shoeNote"></p>
+      <button class="btn btn--light" type="button" id="shoeClose"><span class="btn__label"></span></button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <script type="module" src="/src/create.js"></script>
+</body>
+</html>

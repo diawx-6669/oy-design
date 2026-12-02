@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="kk">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Песочница · сырмақ-переход</title></head>
+<body class="sb">
+  <section class="sb-sec" style="--bg:#F1E9DC;--fg:#141414"><h1 class="display">Сырмақ</h1><p>Скролль вниз. Новый войлок проступает сквозь вырезанный ою, старый остаётся внутри как негатив.</p></section>
+  <div class="syrmaq-zone" data-from="#F1E9DC" data-to="#1F2A44" data-thread="#B4532A" data-thread-in="#C99A3B"><div class="syrmaq-zone__label" style="--label:#F1E9DC"><span class="tag">№ 02 / 03</span><b>Қошқар мүйіз</b><i>молшылық</i></div></div>
+  <section class="sb-sec" style="--bg:#1F2A44;--fg:#F1E9DC"><h1 class="display">Позитив</h1><p>Два куска войлока, один узор.</p></section>
+  <div class="syrmaq-zone" data-from="#1F2A44" data-to="#B4532A" data-thread="#C99A3B" data-thread-in="#F1E9DC"><div class="syrmaq-zone__label" style="--label:#F1E9DC"><span class="tag">№ 03 / 03</span><b>Бітпес</b><i>уақыт</i></div></div>
+  <section class="sb-sec" style="--bg:#B4532A;--fg:#F1E9DC"><h1 class="display">Негатив</h1><p>Конец.</p></section>
+  <script type="module">
+    import '../src/styles/base.css';
+    import '../src/styles/signature.css';
+    import { startSmoothScroll, ScrollTrigger } from '../src/lib/motion.js';
+    import { mountZones } from '../src/lib/syrmaq.js';
+    startSmoothScroll();
+    mountZones(ScrollTrigger);
+  </script>
+  <style>
+    .sb-sec { position: relative; min-height: 130vh; background: var(--bg); color: var(--fg); padding: 20vh var(--gutter); }
+    .sb-sec h1 { font-size: var(--t-mega); }
+    .sb-sec p { max-width: 40ch; margin-top: 2rem; font-size: var(--t-lg); }
+  </style>
+</body>
+</html>
